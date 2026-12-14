@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PlateLens - how much of each dish was eaten?</title>
+<meta name="description" content="Two photos of a plate, before and after. PlateLens shows how much of each dish was eaten, as an honest range. Photos never leave your device.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 10 10%27%3E%3Ccircle cx=%275%27 cy=%275%27 r=%274.5%27 fill=%27%23ff4d3a%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-text">
+    <p class="kicker">Rethinking Waste &middot; plate waste</p>
+    <h1>Plate<span>Lens</span></h1>
+    <p class="lead">Two photos of a plate. See which dish got left, as an honest range, not a fake exact number.</p>
+    <p class="privacy">Photos stay on your device. Nothing is uploaded.</p>
+  </div>
+  <div class="plate3d" aria-hidden="true">
+    <div class="plate"><i class="f f1"></i><i class="f f2"></i><i class="f f3"></i></div>
+  </div>
+</header>
+
+<main>
+  <section class="card step">
+    <h2><b>1</b> Add the photos</h2>
+    <div class="uploads">
+      <label class="drop" id="dropB"><span>BEFORE eating</span><input type="file" accept="image/*" id="fileB"><canvas id="cvB"></canvas></label>
+      <label class="drop" id="dropA"><span>AFTER eating</span><input type="file" accept="image/*" id="fileA"><canvas id="cvA"></canvas></label>
+    </div>
+    <p class="tip">Tips: whole plate in frame, plain table, same plate in both photos, similar angle. Tilt and distance are handled.</p>
+    <div class="row">
+      <label>Dishes on the plate
+        <select id="dishCount"><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
+      </label>
+      <button id="go" class="btn" disabled>Measure</button>
+      <button id="demo" class="btn ghost">Try synthetic demo</button>
+    </div>
+  </section>
+
+  <section class="card step" id="result" hidden>
+    <h2><b>2</b> Result</h2>
+    <p id="warn" class="warn" hidden></p>
+    <table>
+      <thead><tr><th>Dish</th><th>Left on plate</th><th>Eaten (range)</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="tip" id="why">Range = flat food (low) to heaped food (high). Default range is uncalibrated until it is fitted on weighed plates, see the README benchmark.</p>
+    <div class="row"><button id="save" class="btn">Save this plate</button><button id="csv" class="btn ghost">Export CSV</button></div>
+  </section>
+
+  <section class="card step" id="board" hidden>
+    <h2><b>3</b> Kitchen view <small id="count"></small></h2>
+    <div id="bars"></div>
+    <ul id="advice"></ul>
+    <button id="clear" class="btn ghost">Clear saved plates</button>
+  </section>
+
+  <section class="card about">
+    <h2>How it works</h2>
+    <p>The plate is the ruler: each dish is measured as a share of the plate area, so camera distance and tilt cancel out. Dishes are matched between the two photos by colour. The eaten share is shown as a range because a photo cannot see height.</p>
+    <p>Honest limits: food the same colour as the plate, shiny reflections and mixed dishes are hard. Results are estimates. Read the benchmark in the README before trusting a number.</p>
+  </section>
+</main>
+
+<script src="src/engine.js"></script>
+<script src="src/insights.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

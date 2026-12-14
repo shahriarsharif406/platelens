@@ -1,0 +1,7 @@
+{
+  "name": "platelens",
+  "version": "0.1.0",
+  "description": "Measure how much of each dish was eaten from two photos. Runs in the browser, photos never leave the device.",
+  "license": "MIT",
+  "scripts": { "test": "node tests/engine.test.js" }
+}
