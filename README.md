@@ -41,3 +41,14 @@ Food the same colour as the plate, shiny reflections, mixed dishes (curry on ric
 Before/after photo + plate-area share + range idea is also described in the "ProofPlate" post on AWS Builder Center (Oct 2026). Weighed-plate datasets we plan to compare on: aihpi food-waste dataset (CC BY 4.0); FLIC (license unstated, so only if cleared).
 
 MIT License.
+
+
+## Status of validation (read this first)
+Real-world accuracy is **not yet measured**. The engine is tested only on drawn plates (geometry). The benchmark script `eval/evaluate.py` is ready and expects weighed before/after data in `data/weighed_example.csv` format.
+
+Public datasets with measured weights that could be used for it (check each licence before publishing results):
+- LeFood-Set (Mendeley Data): 524 before/after pairs with scale weights, CC BY 4.0.
+- FLIC (Applied Sciences 2026): 401 full/leftover tray pairs with measured mass; check the dataset's own licence.
+- EcoPlate (IEEE DataPort): 313 paired plates, segmented areas only.
+
+Related work: ProofPlate (AWS Builder Center post, Oct 2026) uses a similar plate-area idea. PlateLens is not the first; it adds per-dish results, a kitchen view and open code.
