@@ -8,8 +8,12 @@ h1{font-size:clamp(2.6rem,8vw,4.6rem);margin:.1em 0;color:#fff;letter-spacing:-.
 h1 span{color:var(--cream)}
 .lead{font-size:1.15rem;color:#fff;max-width:30ch;margin:.2em 0 .6em;font-weight:600}
 .privacy{display:inline-block;background:#fff;color:var(--teal);font-weight:700;border-radius:999px;padding:6px 14px;margin:0;font-size:.9rem}
-.plate3d{width:190px;height:190px;perspective:600px;flex:none}
-.plate{position:relative;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 55%,#f3ece0 56% 100%);box-shadow:0 22px 30px rgba(110,30,0,.35),inset 0 0 0 10px #fff;transform:rotateX(52deg) rotateZ(0);animation:spin 14s linear infinite;transform-style:preserve-3d}
+.plate3d{position:relative;width:min(420px,48vw);height:min(340px,40vw);flex:none}
+#hero3d{position:absolute;inset:0}
+#hero3d canvas{width:100%!important;height:100%!important;display:block}
+.loopnote{position:absolute;right:6px;bottom:0;margin:0;font-size:.72rem;font-weight:700;color:#fff;background:rgba(0,0,0,.18);padding:2px 10px;border-radius:999px}
+.plate3d .plate{width:190px;height:190px;margin:auto}
+.plate{position:relative;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 55%,#f3ece0 56% 100%);box-shadow:0 22px 30px rgba(110,30,0,.35),inset 0 0 0 10px #fff;transform:rotateX(52deg) rotateZ(0);animation:spin 14s linear infinite;transform-style:preserve-3d}
 .plate .f{position:absolute;border-radius:50%;box-shadow:0 5px 6px rgba(0,0,0,.25)}
 .f1{width:70px;height:70px;left:30px;top:48px;background:radial-gradient(circle at 35% 30%,#ff7a5c,var(--tomato))}
 .f2{width:52px;height:52px;left:104px;top:40px;background:radial-gradient(circle at 35% 30%,#b4f26a,var(--lime))}
